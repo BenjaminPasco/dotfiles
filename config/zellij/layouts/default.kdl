@@ -1,0 +1,18 @@
+layout {
+    new_tab_template {
+        pane size=1 borderless=true focus=false {
+            plugin location="zellij:compact-bar"
+        }
+        pane
+    }
+    pane size=1 borderless=true focus=false {
+        plugin location="zellij:compact-bar"
+    }
+    pane split_direction="vertical" {
+        pane size="60%"
+        pane split_direction="horizontal" {
+            pane size="50%"
+            pane
+        }
+    }
+}

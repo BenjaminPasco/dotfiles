@@ -8,7 +8,7 @@ in
   # TODO move this to nixpakages import and dedicated config file but can't be bothered right now
   programs.git = {
   	enable = true;
-  	userName = userGithubName;
-  	userEmail = userGithubEmail;
+  	# userName = userGithubName;
+  	# userEmail = userGithubEmail;
   };
 }

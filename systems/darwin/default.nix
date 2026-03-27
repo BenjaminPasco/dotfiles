@@ -22,6 +22,7 @@ in
   environment.shells = [ pkgs.bash pkgs.zsh ];
 
   # Nix configuration
+  nix.enable = false;
   nix.extraOptions = ''
     experimental-features = nix-command flakes
   '';
@@ -29,36 +30,36 @@ in
   # System packages
   environment.systemPackages = [ pkgs.coreutils ];
 
-  # Keyboard settings
-  system.keyboard.enableKeyMapping = true;
-  system.keyboard.remapCapsLockToEscape = true; # This is usefull for vim/helix
+  # # Keyboard settings
+  # system.keyboard.enableKeyMapping = true;
+  # system.keyboard.remapCapsLockToEscape = true; # This is usefull for vim/helix
 
-  # Fonts
-  fonts.packages = [ pkgs.nerd-fonts.fira-mono ];
+  # # Fonts
+  # fonts.packages = [ pkgs.nerd-fonts.fira-mono ];
 
-  # System defaults
-  system.defaults = {
-    finder = {
-      AppleShowAllExtensions = true;
-      _FXShowPosixPathInTitle = true;
-    };
-    dock = {
-      autohide = true;
-    };
-    NSGlobalDomain = {
-      AppleShowAllExtensions = true;
-      InitialKeyRepeat = 14;
-      KeyRepeat = 1;
-    };
-  };
+  # # System defaults
+  # system.defaults = {
+  #   finder = {
+  #     AppleShowAllExtensions = true;
+  #     _FXShowPosixPathInTitle = true;
+  #   };
+  #   dock = {
+  #     autohide = true;
+  #   };
+  #   NSGlobalDomain = {
+  #     AppleShowAllExtensions = true;
+  #     InitialKeyRepeat = 14;
+  #     KeyRepeat = 1;
+  #   };
+  # };
 
-  homebrew = {
-    enable = true;
-    caskArgs.no_quarantine = true;
-    global.brewfile = true;
-    masApps = {};
-    casks = [ "ghostty" ];
-  };  
+  # homebrew = {
+  #   enable = true;
+  #   caskArgs.no_quarantine = true;
+  #   global.brewfile = true;
+  #   masApps = {};
+  #   casks = [ "ghostty" ];
+  # };  
 
   imports = [
     inputs.home-manager.darwinModules.home-manager
@@ -66,8 +67,10 @@ in
       home-manager = {
         useGlobalPkgs = true;
         users.${username}.imports = [
-          ../../home/default.nix
-          ../../flakes/berkeley-mono.nix
+          (import ../../home/default.nix { inherit inputs pkgs; })
+          # remove line above to uncomment the line below
+          # ../../home/default.nix 
+          # ../../flakes/berkeley-mono.nix
         ];
       }; 
     }

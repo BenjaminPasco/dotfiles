@@ -1,11 +1,21 @@
+# nix
+```bash
+  curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install  
+```
 # homebrew
 We need to install homebrew (for ghostty because nix package is broken:
 ```bash
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 ```
 
+Uncomment what package and programs you want to use in `/home/default.nix` and uncomment os customization in `./systems/darwin/default.nix`
+
+Update user infos in `./flakes/user.nix`
+
 first command to build the nix.flake file with "default" profile:
-nix --extra-experimental-features "nix-command flakes" build .#darwinConfigurations.default.system
+```bash
+  nix --extra-experimental-features "nix-command flakes" build .#darwinConfigurations.default.system
+```
 this command should build and create a .result directory symlinked to the /nix/store directory
 
 then run this to build the config:

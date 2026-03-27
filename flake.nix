@@ -3,6 +3,7 @@
 	inputs = {
 		# Where we get all the software from. Giant monorepo with recipes called derivations
 		nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+  	nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-24.11";
 
 		# Manages configs links things into home directory
 		home-manager.url = "github:nix-community/home-manager/master";
